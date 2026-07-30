@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BookingSystem.API/BookingSystem.API.csproj" />
+  <Project Path="BookingSystem.Communication/BookingSystem.Communication.csproj" />
+  <Project Path="BookingSystem.Exceptions/BookingSystem.Exceptions.csproj" />
+</Solution>
