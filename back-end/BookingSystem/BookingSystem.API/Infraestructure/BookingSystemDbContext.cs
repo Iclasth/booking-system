@@ -6,9 +6,14 @@ namespace BookingSystem.API.Infraestructure
 {
     public class BookingSystemDbContext : IdentityDbContext<ApplicationUser>
     {
-        public BookingSystemDbContext(DbContextOptions<IdentityDbContext> options) : base(options)
+        public BookingSystemDbContext(DbContextOptions<BookingSystemDbContext> options) : base(options)
         {
             
+        }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
         }
     }
 }
