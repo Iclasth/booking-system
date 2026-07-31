@@ -1,4 +1,6 @@
+using BookingSystem.API.Entities;
 using BookingSystem.API.Infraestructure;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +14,12 @@ builder.Services.AddSwaggerGen();
 
 //DbContext 
 builder.Services.AddDbContext<BookingSystemDbContext>(options => 
-    options.UseSqlServer($""));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Identity Services
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<BookingSystemDbContext>()
+    .AddDefaultTokenProviders();
 
 var app = builder.Build();
 
