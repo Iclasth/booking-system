@@ -1,4 +1,5 @@
 using BookingSystem.API.Entities;
+using BookingSystem.API.UseCase.Login;
 using BookingSystem.API.UseCase.Register;
 using BookingSystem.Communication.Requests;
 using BookingSystem.Communication.Responses;
@@ -12,10 +13,12 @@ namespace BookingSystem.API.Controllers;
 public class UserController : Controller
 { 
     private readonly IRegisterUserUseCase _registerUserUseCase;
+    private readonly ILoginUserUseCase _loginUserUseCase;
 
-    public UserController(IRegisterUserUseCase registerUserUseCase)
+    public UserController(IRegisterUserUseCase registerUserUseCase, ILoginUserUseCase loginUserUseCase)
     {
         _registerUserUseCase = registerUserUseCase;
+        _loginUserUseCase = loginUserUseCase;
     }
 
     [HttpPost("register")]
@@ -33,6 +36,18 @@ public class UserController : Controller
         var response = await _registerUserUseCase.RegisterUserAsync(request);
         
         return Created(string.Empty, response);
+    }
+
+    [HttpPost("login")]
+    [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginUserRequest request)
+    {
+        var response = await _loginUserUseCase.LoginUserAsync(request);
+        
+        if (response == null) return NotFound("User not found");
+        
+        return Ok(response);
     }
         
         

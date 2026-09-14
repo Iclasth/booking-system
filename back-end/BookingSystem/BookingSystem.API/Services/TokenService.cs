@@ -13,7 +13,7 @@ public class TokenService
     
     public TokenService(IConfiguration config) => _config = config;
 
-    public string CreateToken(ApplicationUser user)
+    public async Task<string> CreateTokenAsync(ApplicationUser user)
     {
         var jwtConfig = _config.GetSection("Jwt");
 

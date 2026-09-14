@@ -45,7 +45,7 @@ public class RegisterUserUseCase : IRegisterUserUseCase
             throw new Exception($"Falha ao cadastrar cliente: {errors}");
         }
         
-        var token = _tokenService.CreateToken(user);
+        var token = await _tokenService.CreateTokenAsync(user);
         return new AuthResponse(token);
     }
 
