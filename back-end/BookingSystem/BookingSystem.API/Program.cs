@@ -9,6 +9,7 @@ using BookingSystem.API.UseCase.Validation;
 using FluentValidation.AspNetCore;
 using FluentValidation;
 using System.Text;
+using BookingSystem.API.UseCase.Register;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +54,9 @@ builder.Services.AddAuthentication(options =>
 
 // Token Service
 builder.Services.AddScoped<TokenService>();
+
+// UseCases 
+builder.Services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
 
 // Fluent Validation
 builder.Services.AddFluentValidationAutoValidation();

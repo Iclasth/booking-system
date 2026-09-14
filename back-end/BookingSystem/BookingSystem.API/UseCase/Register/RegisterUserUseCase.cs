@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BookingSystem.API.UseCase.Register;
 
-public class RegisterUserUseCase
+public class RegisterUserUseCase : IRegisterUserUseCase
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly TokenService _tokenService;
@@ -32,12 +32,18 @@ public class RegisterUserUseCase
 
         var user = new ApplicationUser()
         {
-            UserName = request.UserName,
+            UserName = request.Email,
             Email = request.Email,
             PhoneNumber = request.PhoneNumber
         };
 
         var result = await _userManager.CreateAsync(user);
+        
+        if (!result.Succeeded)
+        {
+            var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+            throw new Exception($"Falha ao cadastrar cliente: {errors}");
+        }
         
         var token = _tokenService.CreateToken(user);
         return new AuthResponse(token);
